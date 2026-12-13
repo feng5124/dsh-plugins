@@ -1,7 +1,8 @@
 // dsh-smart-mail — browser half.
 //
-// Contributes the 「智能邮箱」 management page under Settings → Plugins
-// (settings.plugins.tab). 信息架构按使用频率重排（2026-11-07 UI 重整）：
+// Contributes the 「智能邮箱」 management page as a Settings section
+// (settings.section) — DSH 0.3.0-rc.1 removed the old settings.plugins.tab
+// slot, which is why the entry used to disappear. 信息架构按使用频率重排（2026-11-07 UI 重整）：
 //   ① 账号 + 白名单（含测试/拦截记录）→ ② 轮询间隔 → ③ 模型 → ④ 唤醒目标
 //   → ⑤ 线程续接/附件/日志轮转等低频项（默认折叠，点开才展开）。
 // All data flows through the Host half's same-origin routes under /smart-mail/*.
@@ -1359,12 +1360,12 @@ window.__ModuleLoader__.load({
         inject: (sessionId) => ({ sessionId }),
       }, HostingPill)), 'smart-mail: hosting pill')
 
-      ctx.effect(() => ctx.slots.inject('settings.plugins.tab', () => ctx.slots.register({
-        name: 'settings.plugins.tab',
+      ctx.effect(() => ctx.slots.inject('settings.section', () => ctx.slots.register({
+        name: 'settings.section',
         id: TAB_ID,
         order: 30,
         label: () => TAB_LABEL,
-      }, SmartMailPage)), 'smart-mail: settings tab')
+      }, SmartMailPage)), 'smart-mail: settings section')
     }
 
     return { inject: ['slots'], apply }

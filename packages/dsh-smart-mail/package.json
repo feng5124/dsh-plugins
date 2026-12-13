@@ -1,6 +1,6 @@
 {
   "name": "dsh-smart-mail",
-  "version": "0.8.2",
+  "version": "0.8.3",
   "description": "Smart mail for DSH: multi-account IMAP/SMTP send & read tools (with attachments), whitelist-only wake with a configurable wake Workspace (default / named / ungrouped / directory), and same-thread reply continuation that resumes (and interrupts) the original DSH session, restoring archived sessions when needed.",
   "type": "module",
   "main": "index.js",
@@ -18,6 +18,7 @@
     "./hosting.mjs": "./hosting.mjs",
     "./hosting-host.mjs": "./hosting-host.mjs",
     "./wake.mjs": "./wake.mjs",
+    "./scripts/check-release.mjs": "./scripts/check-release.mjs",
     "./locale/*.json": "./locale/*.json",
     "./icon": "./icon.svg",
     "./package.json": "./package.json"
@@ -36,6 +37,7 @@
     "hosting-host.mjs",
     "wake.mjs",
     "client.js",
+    "scripts/check-release.mjs",
     "cordis.patch.yml",
     "locale/*.json",
     "icon.svg",
@@ -56,6 +58,9 @@
     "mime",
     "model-selection"
   ],
+  "scripts": {
+    "prepublishOnly": "node scripts/check-release.mjs"
+  },
   "author": {
     "name": "feng5124",
     "url": "https://github.com/feng5124"

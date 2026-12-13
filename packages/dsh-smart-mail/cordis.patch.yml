@@ -2,8 +2,11 @@
 #
 # One row, one package: the Host half (index.js) registers the send_email /
 # read_emails tools and the background IMAP poller; the browser half
-# (client.js) contributes the "智能邮箱" panel under settings.plugins.tab for
-# accounts, whitelist, thread continuation, and log rotation.
+# (client.js) contributes the "智能邮箱" page as a Settings section
+# (settings.section) for accounts, whitelist, thread continuation, and log
+# rotation. DSH 0.2.2-rc.3 removed the old settings.plugins.tab slot (and
+# 0.3.0-rc.1 no longer declares it at all), so a package registering there
+# would load without errors yet never show an entry — the panel just vanishes.
 #
 # These are neutral defaults. Your own allowlist, workspace path, and wake
 # prompt belong in the profile's own cordis.patch.yml (same row id, last write
@@ -23,8 +26,17 @@
         # 'default' follows DSH's current default model; or a concrete catalog id.
         model: default
         wakePrompt: '处理这封新邮件并按需回复。'
-        # Working directory for sessions this plugin creates. Empty falls back
-        # to the DSH process cwd; set your own workspace path here.
+        # ---- where a mail-triggered Session starts (2026-11-06) ----
+        #   default    follow the Host's default Workspace identity
+        #   workspace  one registered Workspace, referenced by its Host-assigned id
+        #   ungrouped  deliberately in no group ("未分组")
+        #   cwd        a plain directory, given by wakeCwd below
+        # Workspaces are referenced by id, never by a hardcoded path, so the same
+        # package works on every machine.
+        wakeTarget:
+          mode: default
+        # Only read when wakeTarget.mode is 'cwd'. Empty follows the Host cwd.
+        wakeCwd: ''
         # ---- same-thread reply continuation ----
         # Every outgoing message carries a [dsh-xxxx] subject tag; a reply is
         # resolved back to its session by References/In-Reply-To first, then
@@ -37,6 +49,19 @@
         # If that session was archived, restore it (workspaceRegistry) instead
         # of abandoning the thread.
         autoUnarchive: true
+        # ---- mail hosting: ask by mail when a Session needs an answer ----
+        # With enabled on, a question the Session asks can be delivered as mail
+        # and the reply is fed back as the answer. 'owner' is the receiving
+        # mailbox; empty falls back to the first allowFrom entry.
+        hosting:
+          enabled: true
+          defaultEnabled: false
+          notifyResult: true
+          resultMaxChars: 4000
+          waitMs: 60000
+          owner: ''
+          account: ''
+          sessions: {}
         # ---- activity log rotation: split by size or by day ----
         logMaxBytes: 2097152
         logKeepDays: 7
